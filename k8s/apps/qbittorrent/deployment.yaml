@@ -24,7 +24,7 @@ spec:
         # Directory di download e ownership allineati a cosimo:users (1000:100),
         # gli stessi uid/gid che usa Samba su /mnt/media.
         - name: init-permissions
-          image: busybox:1.38
+          image: busybox:1.38.0
           command:
             - sh
             - -c
@@ -35,7 +35,7 @@ spec:
             - mountPath: /downloads
               name: downloads
       containers:
-        - image: qbittorrentofficial/qbittorrent-nox:5.3.0-2
+        - image: qbittorrentofficial/qbittorrent-nox:5.3.1-1
           name: qbittorrent
           env:
             - name: QBT_LEGAL_NOTICE
