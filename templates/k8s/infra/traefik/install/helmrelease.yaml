@@ -66,3 +66,6 @@ spec:
         # per IP whitelist middleware). Default Cluster → NAT, IP perso.
         # Single-node: Local è sempre OK.
         externalTrafficPolicy: Local
+        upgrade:
+          crds: CreateReplace
+        
