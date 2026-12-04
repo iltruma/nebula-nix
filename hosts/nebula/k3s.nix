@@ -1,6 +1,9 @@
 # k3s server + Flux bootstrap manifests
 { config, lib, pkgs, ... }:
 
+let
+  versions = import ../../versions.nix;
+in
 {
   services.k3s = {
     enable = true;
@@ -65,7 +68,7 @@
           targetNamespace = "flux-system";
           createNamespace = true;
           chart = "oci://ghcr.io/fluxcd-community/charts/flux2";
-          version = "2.20.0";
+          version = versions.flux2;
         };
       };
     };

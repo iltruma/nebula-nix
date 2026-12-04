@@ -19,10 +19,14 @@ Solo nebula: flake + `hosts/nebula/` + `modules/` + `secrets/` (SOPS) + `k8s/`
 - **Secrets**: mai plaintext; SOPS + age; non decifrare `*.enc.yaml`
 - **Commit**: `<tipo>(<scope>): <descrizione>` — italiano, scope nix/k8s/docs.
   L'agente può committare dopo aver proposto (messaggio + stat). Mai push.
-- **Versioni**: le aggiornano Dependabot (`flake.lock`, `.github/dependabot.yml`)
-  e Renovate (chart Helm, immagini, azioni CI, pin fuori standard,
-  `renovate.json`) aprendo PR settimanali — non bumpare a mano per routine.
-  Nessun automerge: il merge di una PR su `k8s/` è un deploy.
+- **Versioni**: aggiorna manualmente immagini/chart Kubernetes e Flux2 in
+  `versions.nix`, poi esegui `nix run .#sync-k8s`, `nix run .#versions` e
+  `nix flake check`; per Flux2 serve anche il rebuild manuale. Le modifiche
+  strutturali vanno nei template in `templates/k8s/`; non modificare direttamente
+  gli YAML generati. Dependabot aggiorna `flake.lock`
+  (`.github/dependabot.yml`), Renovate solo azioni CI e kubeconform
+  (`renovate.json`). Nessun automerge: il push o merge su `main` di modifiche a
+  `k8s/` è un deploy.
 - Prima di modifiche non banali: spiegare cosa/come/impatto e aspettare conferma
 
 ## Verifiche

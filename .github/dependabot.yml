@@ -1,8 +1,9 @@
 # Aggiornamenti automatici di flake.lock: Dependabot apre la PR, il merge lo fai tu.
-# Le altre superfici (chart Helm delle HelmRelease, immagini, azioni CI, pin fuori
-# standard) restano a Renovate: vedi renovate.json. Divisione non casuale —
-# Dependabot non legge le CR HelmRelease di Flux né i pin custom, e Renovate non
-# ha nix a disposizione per rigenerare la lock.
+# Renovate copre solo le superfici CI (azioni GitHub e KUBECONFORM_VERSION): vedi
+# renovate.json. Le versioni di immagini/chart Kubernetes e Flux2 sono gestite
+# manualmente in versions.nix, non da un bot. Divisione non casuale — Renovate
+# non ha il binario nix con cui rigenerare la lock, e nessun bot deve toccare
+# versions.nix, i template o gli YAML generati.
 version: 2
 updates:
   # flake.lock: nixpkgs, nixpkgs-unstable, sops-nix, disko, impermanence

@@ -39,33 +39,46 @@ e `apps.yaml` sono oggetti `Kustomization` Flux: i layer infra si riconciliano
 in sequenza (traefik + cert-manager → config → apps, via `dependsOn`, per
 garantire che CRD e cert siano pronti).
 
-## Versioni pinnate: chi le aggiorna
+## Versioni pinnate: gestione manuale
 
-Qui le versioni sono sempre **esatte** — `version: "41.6.0"` nelle `HelmRelease`,
-`image: henrygd/beszel:0.20.0` nei `deployment.yaml`. Il pin in git è il record
+Qui le versioni sono sempre **esatte** — `version: "42.0.0"` nelle `HelmRelease`,
+`image: henrygd/beszel:0.21.2` nei `deployment.yaml`. Il pin in git è il record
 di cosa gira nel cluster, e un `git revert` è il rollback. Non usare `latest`:
 il pod non si aggiorna da solo (Kubernetes ripulla l'immagine solo quando il
 container viene ricreato), quindi si aggiornerebbe in momenti casuali — reboot,
 OOM, un `rollout restart` — e senza sapere che versione stava girando.
 
-Ad aggiornare queste righe è **Renovate** (`renovate.json` alla radice del repo),
-con PR settimanali. Nessun automerge: il merge di una PR qui **è** un deploy,
-Flux riconcilia in ~10 min.
+Le versioni sono centralizzate in `versions.nix` alla radice del repo, l'unica
+fonte modificata a mano. Sei file qui sono **generati** dai template in
+`templates/k8s/` e committati: non modificarli a mano, le modifiche strutturali
+vanno nei template e i valori in `versions.nix`.
 
-- **Chart Helm** (`k8s/infra/*/install/helmrelease.yaml`) — la `version` è la
-  *chart version*, non l'app version: per traefik `41.6.0` corrisponde a
-  Traefik v3.7.13. Il manager `flux` di Renovate collega `HelmRelease` e
-  `HelmRepository` **per file**, e solo se *entrambe* le risorse hanno
-  `metadata.namespace` valorizzato: è la forma dei due file attuali, tenerla.
-- **Immagini** (`k8s/apps/*/deployment.yaml`) — Renovate le intercetta con
-  `kubernetes.managerFilePatterns` = `^k8s/apps/[^/]+/deployment\.yaml$`.
-  Conseguenza pratica: un nuovo `k8s/apps/<nome>/deployment.yaml` è coperto
-  automaticamente, mentre un `image:` dentro un `statefulset.yaml`, un CronJob
-  o un file con un altro nome **non** viene visto — per quello va estesa la
-  regex in `renovate.json`.
-- **Chart flux2** (`hosts/nebula/k3s.nix`) — non è in questa cartella: è un
-  manifest del nodo, quindi lo aggiorna sempre Renovate via `customManagers`,
-  ma per applicarlo serve un rebuild di nebula.
+- `apps/beszel/deployment.yaml`
+- `apps/homepage/deployment.yaml`
+- `apps/jellyfin/deployment.yaml`
+- `apps/qbittorrent/deployment.yaml`
+- `infra/traefik/install/helmrelease.yaml`
+- `infra/cert-manager/install/helmrelease.yaml`
+
+Per aggiornarli: modifica `versions.nix`, poi dalla radice del repo
+`nix run .#sync-k8s` (rigenera i sei file), `nix run .#versions` per il report
+e `nix flake check` per verificare che i file committati corrispondano ai
+template (check `k8s-generated`). I valori esatti restano committati proprio
+per il rollback via `git revert`. Nessun bot tocca questi file: Renovate copre
+solo la CI, Dependabot solo `flake.lock`.
+
+Tutti gli altri YAML (Kustomization, ClusterIssuer, Ingress, ecc.) restano
+modificabili direttamente.
+
+- **Chart Helm** (`infra/*/install/helmrelease.yaml`) — la `version` è la
+  *chart version*, non l'app version: per traefik la chart `42.0.0` corrisponde
+  a una specifica versione di Traefik. Il valore è in `versions.nix`
+  (`k8s.charts.traefik` e `k8s.charts.certManager`).
+- **Immagini** (`apps/*/deployment.yaml`) — i tag sono in `versions.nix`
+  (`k8s.images.*`).
+- **Chart flux2** (`hosts/nebula/k3s.nix`) — non è in questa cartella: la
+  versione è `flux2` in `versions.nix`, usata da `k3s.nix`; per applicarla
+  serve un rebuild di nebula.
 
 ## Il nome della Kustomization radice è identità del GC
 

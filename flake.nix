@@ -23,18 +23,25 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, sops-nix, disko, impermanence, ... }: {
-    nixosConfigurations.nebula = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = {
-        unstable = nixpkgs-unstable.legacyPackages.x86_64-linux;
+  outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, sops-nix, disko, impermanence, ... }:
+    let
+      versioning = import ./flake/versioning.nix inputs;
+    in
+    {
+      nixosConfigurations.nebula = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {
+          unstable = nixpkgs-unstable.legacyPackages.x86_64-linux;
+        };
+        modules = [
+          ./hosts/nebula
+          sops-nix.nixosModules.sops
+          disko.nixosModules.disko
+          impermanence.nixosModules.impermanence
+        ];
       };
-      modules = [
-        ./hosts/nebula
-        sops-nix.nixosModules.sops
-        disko.nixosModules.disko
-        impermanence.nixosModules.impermanence
-      ];
+
+      apps = versioning.apps;
+      checks = versioning.checks;
     };
-  };
 }

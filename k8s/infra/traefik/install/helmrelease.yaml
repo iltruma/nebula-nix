@@ -1,3 +1,4 @@
+# File generato: modificare il template o versions.nix, non questo file.
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
