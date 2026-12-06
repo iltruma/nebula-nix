@@ -18,9 +18,30 @@ spec:
         app: mosquitto
     spec:
       automountServiceAccountToken: false
+      initContainers:
+        # Il secret è 0400 root; il broker gira come mosquitto e non può
+        # leggerlo. Copiamo l'hash sul PVC, che l'entrypoint poi chowna.
+        - name: seed-auth
+          image: busybox:1.38.0
+          command:
+            - sh
+            - -c
+            - cp /auth/passwd /mosquitto/data/passwd && chmod 0600 /mosquitto/data/passwd
+          volumeMounts:
+            - name: auth
+              mountPath: /auth
+              readOnly: true
+            - name: data
+              mountPath: /mosquitto/data
       containers:
         - name: mosquitto
           image: eclipse-mosquitto:2.0.23
+          # Config e password fuori da /mosquitto: l'entrypoint fa
+          # "chown -R /mosquitto" e i mount read-only generano errori.
+          args:
+            - /usr/sbin/mosquitto
+            - -c
+            - /config/mosquitto.conf
           ports:
             - name: mqtt
               containerPort: 1883
@@ -53,10 +74,7 @@ spec:
               type: RuntimeDefault
           volumeMounts:
             - name: config
-              mountPath: /mosquitto/config
-            - name: auth
-              mountPath: /mosquitto/auth
-              readOnly: true
+              mountPath: /config
             - name: data
               mountPath: /mosquitto/data
       volumes:
@@ -66,6 +84,7 @@ spec:
         - name: auth
           secret:
             secretName: mosquitto-auth
+            defaultMode: 0400
             items:
               - key: passwd
                 path: passwd
