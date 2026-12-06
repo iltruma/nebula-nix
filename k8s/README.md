@@ -86,8 +86,7 @@ Con `prune = true` (vedi `flux-cluster-kustomization` in `k3s.nix`), il nome
 della Kustomization radice non è un dettaglio estetico: identifica le risorse
 gestite. Rinominarla fa sì che, al prossimo switch, la vecchia venga rimossa
 dal cluster e il suo **finalizer** triggeri il GC di **tutto** l'albero gestito
-— Deployment *e* PVC con i dati. Succeso il 27/09 col rename `dyson` → `nebula`:
-wizard jellyfin e dati di uptime-kuma cancellati.
+— Deployment *e* PVC con i dati.
 
 Per rinominarla senza perdite, rimuovi prima il finalizer dalla vecchia:
 
