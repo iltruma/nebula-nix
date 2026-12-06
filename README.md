@@ -9,7 +9,7 @@ Flux GitOps. Cartella di lavoro per la config di rete VLAN (hEX S MikroTik).
 flake.nix            entry point (nixpkgs 26.05 + unstable per Technitium)
 versions.nix         catalogo versioni Kubernetes/Flux2 (unica fonte manuale)
 flake/versioning.nix render dei template + apps .#sync-k8s e .#versions
-templates/k8s/       template dei sette YAML generati (placeholder @…@)
+templates/k8s/       template degli otto YAML generati (placeholder @…@)
 hosts/nebula/        tutta la config del server
   networking.nix     IP statico 10.0.40.2 (VLAN 40 dell'hEX S), firewall
   k3s.nix            k3s server + bootstrap manifests Flux + CoreDNS custom
@@ -31,7 +31,7 @@ renovate.json        aggiornamenti CI (azioni + kubeconform, vedi sotto)
 
 Le versioni di immagini/chart Kubernetes e Flux2 vivono in `versions.nix`,
 l'unica fonte modificata a mano; `flake.lock` resta la fonte delle dipendenze
-Nix. I sette YAML sotto sono **generati** dai template in `templates/k8s/` e
+Nix. I otto YAML sotto sono **generati** dai template in `templates/k8s/` e
 committati in `k8s/`: Flux continua a consumarli così come sono, senza
 sostituzioni runtime.
 
@@ -41,6 +41,7 @@ sostituzioni runtime.
 | `k8s/apps/homepage/deployment.yaml` | `templates/k8s/apps/homepage/deployment.yaml` |
 | `k8s/apps/homeassistant/deployment.yaml` | `templates/k8s/apps/homeassistant/deployment.yaml` |
 | `k8s/apps/jellyfin/deployment.yaml` | `templates/k8s/apps/jellyfin/deployment.yaml` |
+| `k8s/apps/mosquitto/deployment.yaml` | `templates/k8s/apps/mosquitto/deployment.yaml` |
 | `k8s/apps/qbittorrent/deployment.yaml` | `templates/k8s/apps/qbittorrent/deployment.yaml` |
 | `k8s/infra/traefik/install/helmrelease.yaml` | `templates/k8s/infra/traefik/install/helmrelease.yaml` |
 | `k8s/infra/cert-manager/install/helmrelease.yaml` | `templates/k8s/infra/cert-manager/install/helmrelease.yaml` |

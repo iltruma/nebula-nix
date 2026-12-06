@@ -8,3 +8,4 @@ resources:
   - technitium
   - jellyfin
   - qbittorrent
+  - mosquitto

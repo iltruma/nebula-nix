@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mosquitto
+  namespace: mqtt
+  labels:
+    app: mosquitto
+spec:
+  # klipper-lb (servicelb di k3s) espone la 1883 sull'IP del nodo
+  # 10.40.40.2, come Traefik fa per 80/443. Sul hEX la regola
+  # "IoT -> MQTT 1883" limita la sorgente alla VLAN IoT.
+  type: LoadBalancer
+  selector:
+    app: mosquitto
+  ports:
+    - name: mqtt
+      port: 1883
+      targetPort: mqtt
+      protocol: TCP
