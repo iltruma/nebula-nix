@@ -3,6 +3,7 @@
     images = {
       beszel = "0.21.2";
       homepage = "v2.9.1";
+      homeassistant = "2026.12.0";
       jellyfin = "12.4";
       busybox = "1.38.0";
       qbittorrent = "5.3.1-1";

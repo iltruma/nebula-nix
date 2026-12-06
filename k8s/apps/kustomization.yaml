@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - beszel
   - homepage
+  - homeassistant
   - infra-proxy
   - technitium
   - jellyfin

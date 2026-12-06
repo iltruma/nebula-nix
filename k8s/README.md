@@ -24,6 +24,7 @@ k8s/
 └── apps/                              ← Servizi applicativi, una cartella per servizio
     ├── beszel/                        Hub + agent monitoring
     ├── homepage/                      Dashboard dichiarativa
+    ├── homeassistant/                 Home Assistant Container
     ├── technitium/                    Ingress verso Technitium su host (namespace infra-proxy)
     ├── infra-proxy/                   Namespace per i proxy Traefik verso host
     ├── jellyfin/                      Jellyfin Media Server
@@ -49,19 +50,20 @@ container viene ricreato), quindi si aggiornerebbe in momenti casuali — reboot
 OOM, un `rollout restart` — e senza sapere che versione stava girando.
 
 Le versioni sono centralizzate in `versions.nix` alla radice del repo, l'unica
-fonte modificata a mano. Sei file qui sono **generati** dai template in
+fonte modificata a mano. Sette file qui sono **generati** dai template in
 `templates/k8s/` e committati: non modificarli a mano, le modifiche strutturali
 vanno nei template e i valori in `versions.nix`.
 
 - `apps/beszel/deployment.yaml`
 - `apps/homepage/deployment.yaml`
+- `apps/homeassistant/deployment.yaml`
 - `apps/jellyfin/deployment.yaml`
 - `apps/qbittorrent/deployment.yaml`
 - `infra/traefik/install/helmrelease.yaml`
 - `infra/cert-manager/install/helmrelease.yaml`
 
 Per aggiornarli: modifica `versions.nix`, poi dalla radice del repo
-`nix run .#sync-k8s` (rigenera i sei file), `nix run .#versions` per il report
+`nix run .#sync-k8s` (rigenera i sette file), `nix run .#versions` per il report
 e `nix flake check` per verificare che i file committati corrispondano ai
 template (check `k8s-generated`). I valori esatti restano committati proprio
 per il rollback via `git revert`. Nessun bot tocca questi file: Renovate copre
