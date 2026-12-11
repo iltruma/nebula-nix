@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: matterbridge-config
+  namespace: matterbridge
+data:
+  # Template della config del plugin matterbridge-mqtt-gateway, SENZA
+  # segreti: username/password vengono iniettati dal Secret
+  # matterbridge-mqtt-auth dall'initContainer seed-config a ogni avvio
+  # pod, nel file su PVC ~/.matterbridge/matterbridge-mqtt-gateway.config.json
+  gateway-config.template.json: |
+    {
+      "name": "matterbridge-mqtt-gateway",
+      "host": "mqtt://10.0.40.2",
+      "port": 1883,
+      "username": "",
+      "password": "",
+      "clientId": "matterbridge-mqtt-gateway-nebula",
+      "debug": false,
+      "devices": [
+        {
+          "id": "presa_albero",
+          "name": "presa-albero",
+          "type": "outlet",
+          "stateTopic": "stat/tasmota-spina/POWER",
+          "commandTopic": "cmnd/tasmota-spina/POWER",
+          "payloadOn": "ON",
+          "payloadOff": "OFF",
+          "retain": false
+        }
+      ]
+    }
+  seed-config.mjs: |
+    import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
+    const username = process.env.MQTT_USERNAME;
+    const password = process.env.MQTT_PASSWORD;
+    if (!username || !password) {
+      console.error("seed-config: MQTT_USERNAME/MQTT_PASSWORD mancanti (Secret matterbridge-mqtt-auth)");
+      process.exit(1);
+    }
+
+    const config = JSON.parse(readFileSync("/seed/gateway-config.template.json", "utf8"));
+    config.username = username;
+    config.password = password;
+
+    for (const dir of ["/root/.matterbridge", "/root/Matterbridge", "/root/.mattercert"]) {
+      mkdirSync(dir, { recursive: true });
+    }
+
+    const dest = "/root/.matterbridge/matterbridge-mqtt-gateway.config.json";
+    writeFileSync(dest, `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 });
+    console.log(`seed-config: scritta ${dest} (device: ${config.devices?.[0]?.id ?? "?"})`);

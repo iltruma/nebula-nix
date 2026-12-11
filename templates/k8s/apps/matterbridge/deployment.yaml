@@ -1,0 +1,131 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matterbridge
+  namespace: matterbridge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: matterbridge
+  # PVC RWO: due pod non possono montarla insieme durante un rollout.
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: matterbridge
+    spec:
+      automountServiceAccountToken: false
+      # hostNetwork: Matterbridge deve usare mDNS/IPv6 sulla LAN (stesso L2
+      # dei controller). Nota: abilitarli lato host e' un follow-up rete
+      # (networking.enableIPv6 e porte firewall), non parte di questo manifest.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      # Come --stop-timeout 60 dell'immagine Docker ufficiale, per chiudere
+      # pulito storage/fabric a shutdown.
+      terminationGracePeriodSeconds: 60
+      initContainers:
+        # Il plugin gateway vive nel node_modules globale npm del layer
+        # container (/usr/local/lib/node_modules): va reinstallato a ogni
+        # creazione del pod. La registrazione (--add) resta nello storage
+        # su PVC (~/.matterbridge). Versione pinnata in versions.nix.
+        - name: install-plugin
+          image: luligu/matterbridge:@IMAGE_MATTERBRIDGE@
+          command:
+            - sh
+            - -ec
+            - |
+              npm install -g matterbridge-mqtt-gateway@@PLUGIN_MATTERBRIDGE_MQTT_GATEWAY@ --omit=dev --no-fund --no-audit
+              matterbridge --docker --add matterbridge-mqtt-gateway
+              test -f "$(npm root -g)/matterbridge-mqtt-gateway/package.json"
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: data
+              mountPath: /root
+        # Config del plugin in GitOps: il template e' nella ConfigMap,
+        # username/password arrivano dal Secret (mai in repo) e vengono
+        # iniettati a ogni avvio pod. Eventuali modifiche da frontend
+        # vengono sovrascritte al restart.
+        - name: seed-config
+          image: luligu/matterbridge:@IMAGE_MATTERBRIDGE@
+          command:
+            - node
+            - /seed/seed-config.mjs
+          env:
+            - name: MQTT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: matterbridge-mqtt-auth
+                  key: username
+            - name: MQTT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: matterbridge-mqtt-auth
+                  key: password
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: config
+              mountPath: /seed
+              readOnly: true
+            - name: data
+              mountPath: /root
+      containers:
+        - name: matterbridge
+          image: luligu/matterbridge:@IMAGE_MATTERBRIDGE@
+          # Entrypoint/CMD dell'immagine: matterbridge --docker (frontend
+          # di default sulla 8283, bridge Matter sulla 5540 UDP).
+          env:
+            - name: TZ
+              value: Europe/Rome
+          ports:
+            - name: frontend
+              containerPort: 8283
+              protocol: TCP
+            - name: matter
+              containerPort: 5540
+              protocol: UDP
+          # Probe exec come l'HEALTHCHECK dell'immagine (mb_health): con
+          # hostNetwork il traffico e' locale e non dipende dal firewall.
+          readinessProbe:
+            exec:
+              command:
+                - mb_health
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            exec:
+              command:
+                - mb_health
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: data
+              mountPath: /root
+      volumes:
+        - name: config
+          configMap:
+            name: matterbridge-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: matterbridge-data

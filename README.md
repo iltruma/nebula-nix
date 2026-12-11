@@ -31,7 +31,7 @@ renovate.json        aggiornamenti CI (azioni + kubeconform, vedi sotto)
 
 Le versioni di immagini/chart Kubernetes e Flux2 vivono in `versions.nix`,
 l'unica fonte modificata a mano; `flake.lock` resta la fonte delle dipendenze
-Nix. I sette YAML sotto sono **generati** dai template in `templates/k8s/` e
+Nix. Gli otto YAML sotto sono **generati** dai template in `templates/k8s/` e
 committati in `k8s/`: Flux continua a consumarli così come sono, senza
 sostituzioni runtime.
 
@@ -40,6 +40,7 @@ sostituzioni runtime.
 | `k8s/apps/beszel/deployment.yaml` | `templates/k8s/apps/beszel/deployment.yaml` |
 | `k8s/apps/homepage/deployment.yaml` | `templates/k8s/apps/homepage/deployment.yaml` |
 | `k8s/apps/jellyfin/deployment.yaml` | `templates/k8s/apps/jellyfin/deployment.yaml` |
+| `k8s/apps/matterbridge/deployment.yaml` | `templates/k8s/apps/matterbridge/deployment.yaml` |
 | `k8s/apps/mosquitto/deployment.yaml` | `templates/k8s/apps/mosquitto/deployment.yaml` |
 | `k8s/apps/qbittorrent/deployment.yaml` | `templates/k8s/apps/qbittorrent/deployment.yaml` |
 | `k8s/infra/traefik/install/helmrelease.yaml` | `templates/k8s/infra/traefik/install/helmrelease.yaml` |
