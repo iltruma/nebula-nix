@@ -32,7 +32,7 @@ spec:
         # creazione del pod. La registrazione (--add) resta nello storage
         # su PVC (~/.matterbridge). Versione pinnata in versions.nix.
         - name: install-plugin
-          image: luligu/matterbridge:3.11.7
+          image: luligu/matterbridge:3.9.4
           command:
             - sh
             - -ec
@@ -52,7 +52,7 @@ spec:
         # iniettati a ogni avvio pod. Eventuali modifiche da frontend
         # vengono sovrascritte al restart.
         - name: seed-config
-          image: luligu/matterbridge:3.11.7
+          image: luligu/matterbridge:3.9.4
           command:
             - node
             - /seed/seed-config.mjs
@@ -79,7 +79,7 @@ spec:
               mountPath: /root
       containers:
         - name: matterbridge
-          image: luligu/matterbridge:3.11.7
+          image: luligu/matterbridge:3.9.4
           # Entrypoint/CMD dell'immagine: matterbridge --docker (frontend
           # di default sulla 8283, bridge Matter sulla 5540 UDP).
           env:

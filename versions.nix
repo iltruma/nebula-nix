@@ -4,7 +4,7 @@
       beszel = "0.21.2";
       homepage = "v2.9.1";
       jellyfin = "12.4";
-      matterbridge = "3.11.7";
+      matterbridge = "3.9.4";
       mosquitto = "2.0.23";
       busybox = "1.38.0";
       qbittorrent = "5.3.1-1";
