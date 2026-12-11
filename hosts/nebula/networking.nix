@@ -11,6 +11,11 @@
       prefixLength = 24;
     }
   ];
+  # Niente temporary address RFC4941 su enp1s0: con temporanea+stabile
+  # sulla stessa interfaccia il kernel risponde dalla temporanea anche
+  # quando il commissioner ha scelto la stabile -> tupla asimmetrica
+  # droppata dal firewall stateful del MikroTik (PASE peer-unresponsive).
+  networking.interfaces.enp1s0.tempAddress = "disabled";
   # Nessun indirizzo ULA statico su enp1s0: se Matterbridge annuncia una
   # ULA, il commissioner la sceglie come destinazione ma il kernel
   # risponde dalla GUA (source selection RFC 6724); la risposta, con
