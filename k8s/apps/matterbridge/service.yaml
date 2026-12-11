@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: matterbridge
+  namespace: matterbridge
+spec:
+  # Il pod e' hostNetwork: l'endpoint del Service punta all'IP del nodo
+  # sulla 8283 (frontend Matterbridge).
+  selector:
+    app: matterbridge
+  ports:
+    - name: frontend
+      port: 8283
+      targetPort: frontend
