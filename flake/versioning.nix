@@ -20,7 +20,6 @@ let
   placeholders = {
     "@IMAGE_BESZEL@" = catalog.k8s.images.beszel;
     "@IMAGE_HOMEPAGE@" = catalog.k8s.images.homepage;
-    "@IMAGE_HOMEASSISTANT@" = catalog.k8s.images.homeassistant;
     "@IMAGE_JELLYFIN@" = catalog.k8s.images.jellyfin;
     "@IMAGE_MOSQUITTO@" = catalog.k8s.images.mosquitto;
     "@IMAGE_BUSYBOX@" = catalog.k8s.images.busybox;
@@ -36,7 +35,6 @@ let
   files = {
     "templates/k8s/apps/beszel/deployment.yaml" = "k8s/apps/beszel/deployment.yaml";
     "templates/k8s/apps/homepage/deployment.yaml" = "k8s/apps/homepage/deployment.yaml";
-    "templates/k8s/apps/homeassistant/deployment.yaml" = "k8s/apps/homeassistant/deployment.yaml";
     "templates/k8s/apps/jellyfin/deployment.yaml" = "k8s/apps/jellyfin/deployment.yaml";
     "templates/k8s/apps/mosquitto/deployment.yaml" = "k8s/apps/mosquitto/deployment.yaml";
     "templates/k8s/apps/qbittorrent/deployment.yaml" = "k8s/apps/qbittorrent/deployment.yaml";
@@ -55,7 +53,7 @@ let
       then throw "versions.nix: placeholder non risolto in ${templateRel}"
       else header + replaced;
 
-  # Albero in store con gli otto YAML renderizzati, speculare a k8s/.
+  # Albero in store con i sette YAML renderizzati, speculare a k8s/.
   generatedFiles = pkgs.runCommand "k8s-generated" { } (
     builtins.concatStringsSep "\n" (
       builtins.map (templateRel:
@@ -119,7 +117,6 @@ let
     Catalogo versioni (versions.nix):
       k8s.images.beszel       = ${catalog.k8s.images.beszel}
       k8s.images.homepage     = ${catalog.k8s.images.homepage}
-      k8s.images.homeassistant = ${catalog.k8s.images.homeassistant}
       k8s.images.jellyfin     = ${catalog.k8s.images.jellyfin}
       k8s.images.mosquitto    = ${catalog.k8s.images.mosquitto}
       k8s.images.busybox      = ${catalog.k8s.images.busybox}

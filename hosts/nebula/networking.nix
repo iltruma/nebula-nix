@@ -27,7 +27,6 @@
       6443
       445   # SMB (samba, share /mnt/media)
       6881  # peer BitTorrent (qBittorrent, hostPort)
-      8123  # Home Assistant (hostNetwork: accesso diretto + Ingress Traefik)
       1883  # Mosquitto MQTT (Tasmota, VLAN IoT)
     ];
     allowedUDPPorts = [

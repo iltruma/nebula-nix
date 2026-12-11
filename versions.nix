@@ -3,7 +3,6 @@
     images = {
       beszel = "0.21.2";
       homepage = "v2.9.1";
-      homeassistant = "2026.12.0";
       jellyfin = "12.4";
       mosquitto = "2.0.23";
       busybox = "1.38.0";
