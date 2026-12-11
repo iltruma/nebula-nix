@@ -79,8 +79,15 @@ spec:
       containers:
         - name: matterbridge
           image: luligu/matterbridge:@IMAGE_MATTERBRIDGE@
-          # Entrypoint/CMD dell'immagine: matterbridge --docker (frontend
-          # di default sulla 8283, bridge Matter sulla 5540 UDP).
+          # CMD di default dell'immagine: matterbridge --docker (frontend
+          # di default sulla 8283, bridge Matter sulla 5540 UDP). Con
+          # hostNetwork il pod vede anche flannel/cni/veth del nodo:
+          # forziamo l'annuncio mDNS sulla sola interfaccia LAN fisica.
+          args:
+            - matterbridge
+            - --docker
+            - --mdnsinterface
+            - enp1s0
           env:
             - name: TZ
               value: Europe/Rome
