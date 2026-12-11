@@ -11,14 +11,12 @@
       prefixLength = 24;
     }
   ];
-  # ULA per Matter (Google/Alexa): il MikroTik annuncia fd00:40::/64 sulla
-  # VLAN 40 via RA (default route inclusa) e fd00:10::/64 sulla VLAN 10.
-  networking.interfaces.enp1s0.ipv6.addresses = [
-    {
-      address = "fd00:40::2";
-      prefixLength = 64;
-    }
-  ];
+  # Nessun indirizzo ULA statico su enp1s0: se Matterbridge annuncia una
+  # ULA, il commissioner la sceglie come destinazione ma il kernel
+  # risponde dalla GUA (source selection RFC 6724); la risposta, con
+  # sorgente diversa dalla tupla originale, non e' "established" per il
+  # firewall stateful del MikroTik e viene droppata => commissioning
+  # PASE in timeout (peer-unresponsive). Usare solo SLAAC GUA da RA.
 
   networking.defaultGateway = "10.0.40.1";
   networking.nameservers = [
