@@ -11,17 +11,6 @@
       prefixLength = 24;
     }
   ];
-  # Niente temporary address RFC4941 su enp1s0: con temporanea+stabile
-  # sulla stessa interfaccia il kernel risponde dalla temporanea anche
-  # quando il commissioner ha scelto la stabile -> tupla asimmetrica
-  # droppata dal firewall stateful del MikroTik (PASE peer-unresponsive).
-  networking.interfaces.enp1s0.tempAddress = "disabled";
-  # Nessun indirizzo ULA statico su enp1s0: se Matterbridge annuncia una
-  # ULA, il commissioner la sceglie come destinazione ma il kernel
-  # risponde dalla GUA (source selection RFC 6724); la risposta, con
-  # sorgente diversa dalla tupla originale, non e' "established" per il
-  # firewall stateful del MikroTik e viene droppata => commissioning
-  # PASE in timeout (peer-unresponsive). Usare solo SLAAC GUA da RA.
 
   networking.defaultGateway = "10.0.40.1";
   networking.nameservers = [
@@ -43,8 +32,6 @@
     allowedUDPPorts = [
       53
       6881 # peer BitTorrent/uTP (qBittorrent, hostPort)
-      5353 # mDNS (Matter, stesso L2 dei controller)
-      5540 # Matterbridge (commissioning/sessioni Matter)
     ];
   };
 
