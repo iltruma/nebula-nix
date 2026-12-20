@@ -1,8 +1,6 @@
-# Catalogo centralizzato delle versioni Kubernetes/Flux2 + generazione YAML.
-#
-# Questa è l'unica fonte da modificare per immagini/chart Kubernetes e Flux2.
-# Gli YAML committati in k8s/ sono generati dai template in templates/ e NON
-# vanno modificati a mano. `nix run .#sync-k8s` li rigenera.
+# I pin di immagini/chart Kubernetes e Flux2 sono in versions.nix.
+# Gli YAML in k8s/ sono generati dai template in templates/:
+# non modificarli a mano; usa `nix run .#sync-k8s`.
 { self, nixpkgs, ... }:
 
 let
@@ -11,12 +9,9 @@ let
 
   catalog = import ../versions.nix;
 
-  # Commento anteposto a ogni YAML generato.
   header = "# File generato: modificare il template o versions.nix, non questo file.\n";
 
-  # Mappa placeholder -> valore dal catalogo. I placeholder sostituiscono
-  # SOLO la versione (tag immagine / versione chart); nome del repo e
-  # registry restano nel template.
+  # I placeholder sostituiscono solo tag/versioni; repository e registry restano nei template.
   placeholders = {
     "@IMAGE_BESZEL@" = catalog.k8s.images.beszel;
     "@IMAGE_HOMEPAGE@" = catalog.k8s.images.homepage;
@@ -42,8 +37,6 @@ let
     "templates/k8s/infra/cert-manager/install/helmrelease.yaml" = "k8s/infra/cert-manager/install/helmrelease.yaml";
   };
 
-  # Renderizza un template: sostituisce i placeholder, fallisce se ne resta
-  # uno non risolto, antepone l'header.
   render = templateRel:
     let
       body = builtins.readFile (../. + "/${templateRel}");
@@ -53,7 +46,6 @@ let
       then throw "versions.nix: placeholder non risolto in ${templateRel}"
       else header + replaced;
 
-  # Albero in store con i sette YAML renderizzati, speculare a k8s/.
   generatedFiles = pkgs.runCommand "k8s-generated" { } (
     builtins.concatStringsSep "\n" (
       builtins.map (templateRel:
@@ -90,8 +82,6 @@ let
       done
     '';
   };
-
-  # --- report versioni -----------------------------------------------------
 
   lock = builtins.fromJSON (builtins.readFile ../flake.lock);
 
@@ -131,8 +121,6 @@ let
     runtimeInputs = [ pkgs.coreutils ];
     text = ''cat ${pkgs.writeText "versions-report" reportText}'';
   };
-
-  # --- check: rigenera e confronta con i file committati -------------------
 
   checkScript =
     let

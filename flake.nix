@@ -1,5 +1,3 @@
-# nebula-nix — flake NixOS minimale per nebula (Dell Optiplex 3050)
-# Repo dedicato a nebula: layout hosts/nebula + modules + secrets + k8s/
 {
   description = "nebula — NixOS baremetal";
 

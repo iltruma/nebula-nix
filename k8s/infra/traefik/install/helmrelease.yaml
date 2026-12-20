@@ -20,7 +20,7 @@ spec:
   chart:
     spec:
       chart: traefik
-      # Chart version (NON app version) — traefik slega le due: 41.6.0 = app v3.7.13
+      # Chart version Traefik, distinta dall'app version.
       version: "43.0.1"
       sourceRef:
         kind: HelmRepository

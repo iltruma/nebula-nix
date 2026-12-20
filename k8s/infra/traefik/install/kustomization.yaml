@@ -1,7 +1,5 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# Install layer: HelmRepository + HelmRelease per Traefik.
-# Questo Kustomization applica solo il chart (e quindi le CRD traefik.io).
-# Le risorse che dipendono dalle CRD (TLSStore, IngressRoute) vanno in config/.
+# Solo chart e CRD; TLSStore e IngressRoute dipendono dalle CRD e restano in config/.
 resources:
   - helmrelease.yaml

@@ -4,8 +4,6 @@ metadata:
   name: infrastructure
   namespace: flux-system
 spec:
-  # Config layer di cert-manager (ClusterIssuer, Certificate, Secret).
-  # Dipende da cert-manager: aspetta che le CRD siano installate.
   dependsOn:
     - name: cert-manager
   interval: 1m

@@ -1,4 +1,3 @@
-# nebula — top-level NixOS config for Dell Optiplex 3050
 { config, lib, pkgs, ... }:
 
 {
@@ -6,7 +5,7 @@
     ./hardware.nix
     ./networking.nix
     ./disko.nix
-    #./backup.nix
+    # Backup R2 in pausa dal 2026-07-19; modulo ./backup.nix non importato.
     ./impermanence.nix
     ./k3s.nix
     ./technitium.nix
@@ -35,7 +34,6 @@
 
   documentation.enable = false;
 
-  # Sostituisce `kubectl get` ripetuti, lanciato da SSH con `k9s`.
   environment.systemPackages = [ pkgs.k9s ];
 
   # k3s scrive il kubeconfig in /etc/rancher/k3s/k3s.yaml (mode 0644, vedi k3s.nix).

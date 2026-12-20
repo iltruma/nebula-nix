@@ -1,4 +1,3 @@
-# Samba: condivide /mnt/media (dataset tank/media) in LAN verso Windows Explorer
 # Accesso solo per l'utente `cosimo`; password da settare una volta sul server:
 #   sudo smbpasswd -a cosimo
 { ... }:

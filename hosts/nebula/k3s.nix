@@ -1,4 +1,3 @@
-# k3s server + Flux bootstrap manifests
 { config, lib, pkgs, ... }:
 
 let
@@ -17,8 +16,6 @@ in
       "--write-kubeconfig-mode=0644"
     ];
 
-    # Override del ConfigMap bundled: delega a Technitium per lab.paroparo.it.
-    # Il nome "coredns" è richiesto da k3s (sovrascrive il ConfigMap built-in).
     # Kustomization "nebula": senza questo Flux clona il repo ma non sa cosa applicare.
     manifests."flux-cluster-kustomization" = {
       content = {

@@ -1,4 +1,3 @@
-# nebula static IP, firewall, DNS
 { config, lib, pkgs, ... }:
 
 {

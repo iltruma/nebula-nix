@@ -1,4 +1,3 @@
-# Technitium DNS server
 { config, lib, pkgs, unstable, ... }:
 
 {

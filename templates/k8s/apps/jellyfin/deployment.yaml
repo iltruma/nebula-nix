@@ -19,7 +19,7 @@ spec:
         - image: jellyfin/jellyfin:@IMAGE_JELLYFIN@
           name: jellyfin
           securityContext:
-            privileged: true #per accesso a /dev/dri
+            privileged: true # per accesso a /dev/dri
           ports:
             - containerPort: 8096
               protocol: TCP
