@@ -5,6 +5,7 @@
       homepage = "v2.9.1";
       jellyfin = "12.4";
       mosquitto = "2.0.23";
+      gladys = "v5.3.7";
       busybox = "1.38.0";
       qbittorrent = "5.3.1-1";
     };

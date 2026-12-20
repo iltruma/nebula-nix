@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gladys-data
+  namespace: gladys
+spec:
+  accessModes: ["ReadWriteOnce"]
+  # local-path scrive in /var/lib/rancher/k3s/storage, sul dataset ZFS
+  # tank/volumes: SQLite, DuckDB, configurazioni e dati Matter
+  # sopravvivono ai restart.
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi

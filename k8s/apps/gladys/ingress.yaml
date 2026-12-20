@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gladys
+  namespace: gladys
+spec:
+  ingressClassName: traefik
+  tls:
+  - hosts:
+    - gladys.lab.paroparo.it
+  rules:
+  - host: gladys.lab.paroparo.it
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: gladys
+            port:
+              number: 8081

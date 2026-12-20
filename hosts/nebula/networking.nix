@@ -30,6 +30,7 @@
     ];
     allowedUDPPorts = [
       53
+      5353 # mDNS Gladys/Matter (hostNetwork)
       6881 # peer BitTorrent/uTP (qBittorrent, hostPort)
     ];
   };

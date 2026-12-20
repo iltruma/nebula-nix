@@ -17,6 +17,7 @@ let
     "@IMAGE_HOMEPAGE@" = catalog.k8s.images.homepage;
     "@IMAGE_JELLYFIN@" = catalog.k8s.images.jellyfin;
     "@IMAGE_MOSQUITTO@" = catalog.k8s.images.mosquitto;
+    "@IMAGE_GLADYS@" = catalog.k8s.images.gladys;
     "@IMAGE_BUSYBOX@" = catalog.k8s.images.busybox;
     "@IMAGE_QBITTORRENT@" = catalog.k8s.images.qbittorrent;
     "@CHART_TRAEFIK@" = catalog.k8s.charts.traefik;
@@ -32,6 +33,7 @@ let
     "templates/k8s/apps/homepage/deployment.yaml" = "k8s/apps/homepage/deployment.yaml";
     "templates/k8s/apps/jellyfin/deployment.yaml" = "k8s/apps/jellyfin/deployment.yaml";
     "templates/k8s/apps/mosquitto/deployment.yaml" = "k8s/apps/mosquitto/deployment.yaml";
+    "templates/k8s/apps/gladys/deployment.yaml" = "k8s/apps/gladys/deployment.yaml";
     "templates/k8s/apps/qbittorrent/deployment.yaml" = "k8s/apps/qbittorrent/deployment.yaml";
     "templates/k8s/infra/traefik/install/helmrelease.yaml" = "k8s/infra/traefik/install/helmrelease.yaml";
     "templates/k8s/infra/cert-manager/install/helmrelease.yaml" = "k8s/infra/cert-manager/install/helmrelease.yaml";
@@ -109,6 +111,7 @@ let
       k8s.images.homepage     = ${catalog.k8s.images.homepage}
       k8s.images.jellyfin     = ${catalog.k8s.images.jellyfin}
       k8s.images.mosquitto    = ${catalog.k8s.images.mosquitto}
+      k8s.images.gladys       = ${catalog.k8s.images.gladys}
       k8s.images.busybox      = ${catalog.k8s.images.busybox}
       k8s.images.qbittorrent  = ${catalog.k8s.images.qbittorrent}
       k8s.charts.traefik      = ${catalog.k8s.charts.traefik}
