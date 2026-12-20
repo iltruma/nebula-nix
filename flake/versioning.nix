@@ -15,6 +15,7 @@ let
   placeholders = {
     "@IMAGE_BESZEL@" = catalog.k8s.images.beszel;
     "@IMAGE_HOMEPAGE@" = catalog.k8s.images.homepage;
+    "@IMAGE_HOME_ASSISTANT@" = catalog.k8s.images.homeAssistant;
     "@IMAGE_JELLYFIN@" = catalog.k8s.images.jellyfin;
     "@IMAGE_BUSYBOX@" = catalog.k8s.images.busybox;
     "@IMAGE_QBITTORRENT@" = catalog.k8s.images.qbittorrent;
@@ -29,6 +30,7 @@ let
   files = {
     "templates/k8s/apps/beszel/deployment.yaml" = "k8s/apps/beszel/deployment.yaml";
     "templates/k8s/apps/homepage/deployment.yaml" = "k8s/apps/homepage/deployment.yaml";
+    "templates/k8s/apps/home-assistant/deployment.yaml" = "k8s/apps/home-assistant/deployment.yaml";
     "templates/k8s/apps/jellyfin/deployment.yaml" = "k8s/apps/jellyfin/deployment.yaml";
     "templates/k8s/apps/qbittorrent/deployment.yaml" = "k8s/apps/qbittorrent/deployment.yaml";
     "templates/k8s/infra/traefik/install/helmrelease.yaml" = "k8s/infra/traefik/install/helmrelease.yaml";
@@ -105,6 +107,7 @@ let
     Catalogo versioni (versions.nix):
       k8s.images.beszel       = ${catalog.k8s.images.beszel}
       k8s.images.homepage     = ${catalog.k8s.images.homepage}
+      k8s.images.homeAssistant = ${catalog.k8s.images.homeAssistant}
       k8s.images.jellyfin     = ${catalog.k8s.images.jellyfin}
       k8s.images.busybox      = ${catalog.k8s.images.busybox}
       k8s.images.qbittorrent  = ${catalog.k8s.images.qbittorrent}
