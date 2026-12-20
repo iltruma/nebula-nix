@@ -6,7 +6,7 @@ Flux GitOps. Cartella di lavoro per la config di rete VLAN (hEX S MikroTik).
 ## Struttura
 
 ```
-flake.nix            entry point (nixpkgs 26.05 + unstable per Technitium)
+flake.nix            entry point (nixpkgs 26.11 + unstable per Technitium)
 versions.nix         catalogo versioni Kubernetes/Flux2 (unica fonte manuale)
 flake/versioning.nix render dei template + apps .#sync-k8s e .#versions
 templates/k8s/       template dei sette YAML generati (placeholder @…@)
@@ -93,7 +93,7 @@ Dependabot secondo la propria coda settimanale. Per forzare una run:
 *Insights → Dependency graph → Dependabot → Check for updates* per Dependabot,
 la casella in fondo alla issue *Dependency Dashboard* per Renovate.
 
-Restano manuali: il cambio canale in `flake.nix` (es. `nixos-26.05` →
+Restano manuali: il cambio canale in `flake.nix` (es. `nixos-26.11` →
 `nixos-27.05`), che nessuno dei due propone, e il rebuild su nebula.
 
 ## Comandi
