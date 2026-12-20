@@ -16,14 +16,6 @@
 
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-  # ip6_tables: richiesti da k3s/Flannel anche con IPv6 disabilitato
-  boot.kernelModules = [
-    "ip6_tables"
-    "ip6table_mangle"
-    "ip6table_raw"
-    "ip6table_filter"
-  ];
-
   services.zfs.autoScrub.enable = true;
   services.zfs.trim.enable = true;
 
