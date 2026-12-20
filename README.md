@@ -7,18 +7,18 @@ Flux GitOps. Cartella di lavoro per la config di rete VLAN (hEX S MikroTik).
 
 ```
 flake.nix            entry point (nixpkgs 26.11 + unstable per Technitium)
-versions.nix         catalogo versioni Kubernetes/host/Flux2 (unica fonte manuale)
+versions.nix         catalogo versioni Kubernetes/Flux2 (unica fonte manuale)
 flake/versioning.nix render dei template + apps .#sync-k8s e .#versions
-templates/k8s/       template dei sei YAML generati (placeholder @…@)
+templates/k8s/       template dei nove YAML generati (placeholder @…@)
 hosts/nebula/        tutta la config del server
   networking.nix     IP statico 10.0.40.2 (VLAN 40 dell'hEX S), firewall
   k3s.nix            k3s server + bootstrap manifests Flux + CoreDNS custom
-  gladys.nix         Gladys Assistant (Docker host, socket Docker, MQTT nativo)
   technitium.nix     DNS (split-horizon, blocklist)
   disko.nix          partizionamento ZFS dichiarativo (tank)
   hardware.nix       kernel, initrd, boot, hostId
   impermanence.nix   persistenza /persist
   beszel-agent.nix   monitoring host
+  samba.nix          SMB (share /mnt/media, solo cosimo)
   backup.nix         rclone → R2 (in pausa, non importato)
   dns/               zona BIND lab.paroparo.it + blocklist (import manuale)
 modules/             helper cross-host: common (utenti, SSH, sops), keys
@@ -32,15 +32,18 @@ renovate.json        aggiornamenti CI (azioni + kubeconform, vedi sotto)
 
 Le versioni di immagini/chart Kubernetes e Flux2 vivono in `versions.nix`,
 l'unica fonte modificata a mano; `flake.lock` resta la fonte delle dipendenze
-Nix. I sei YAML sotto sono **generati** dai template in `templates/k8s/` e
+Nix. I nove YAML sotto sono **generati** dai template in `templates/k8s/` e
 committati in `k8s/`: Flux continua a consumarli così come sono, senza
 sostituzioni runtime.
 
 | File generato | Template |
 |---|---|
 | `k8s/apps/beszel/deployment.yaml` | `templates/k8s/apps/beszel/deployment.yaml` |
+| `k8s/apps/home-assistant/deployment.yaml` | `templates/k8s/apps/home-assistant/deployment.yaml` |
 | `k8s/apps/homepage/deployment.yaml` | `templates/k8s/apps/homepage/deployment.yaml` |
 | `k8s/apps/jellyfin/deployment.yaml` | `templates/k8s/apps/jellyfin/deployment.yaml` |
+| `k8s/apps/matter-hub/deployment.yaml` | `templates/k8s/apps/matter-hub/deployment.yaml` |
+| `k8s/apps/mosquitto/deployment.yaml` | `templates/k8s/apps/mosquitto/deployment.yaml` |
 | `k8s/apps/qbittorrent/deployment.yaml` | `templates/k8s/apps/qbittorrent/deployment.yaml` |
 | `k8s/infra/traefik/install/helmrelease.yaml` | `templates/k8s/infra/traefik/install/helmrelease.yaml` |
 | `k8s/infra/cert-manager/install/helmrelease.yaml` | `templates/k8s/infra/cert-manager/install/helmrelease.yaml` |

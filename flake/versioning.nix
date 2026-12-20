@@ -1,4 +1,4 @@
-# I pin di immagini/chart Kubernetes, immagini host e Flux2 sono in versions.nix.
+# I pin di immagini/chart Kubernetes e Flux2 sono in versions.nix.
 # Gli YAML in k8s/ sono generati dai template in templates/:
 # non modificarli a mano; usa `nix run .#sync-k8s`.
 { self, nixpkgs, ... }:
