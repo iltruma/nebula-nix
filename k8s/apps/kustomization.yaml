@@ -7,5 +7,4 @@ resources:
   - technitium
   - jellyfin
   - qbittorrent
-  - mosquitto
   - gladys
