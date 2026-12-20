@@ -8,5 +8,5 @@ resources:
   - technitium
   - jellyfin
   - mosquitto
+  - matter-hub
   - qbittorrent
-  - gladys

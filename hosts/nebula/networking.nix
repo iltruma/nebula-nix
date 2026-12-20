@@ -30,8 +30,9 @@
     ];
     allowedUDPPorts = [
       53
-      5353 # mDNS Gladys/Matter (hostNetwork)
-      4002 # Govee LAN API (risposte UDP al core Gladys)
+      5353 # mDNS HA/Matter Hub (hostNetwork)
+      4002 # Govee LAN API (risposte UDP a HA)
+      5540 # Matter Hub/Alexa (hostNetwork)
       6881 # peer BitTorrent/uTP (qBittorrent, hostPort)
     ];
   };

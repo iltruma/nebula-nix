@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: matter-hub
+  namespace: matter-hub
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - matter-hub.lab.paroparo.it
+      # Traefik usa il wildcard di default (wildcard-lab-paroparo-it-tls da kube-system)
+  rules:
+    - host: matter-hub.lab.paroparo.it
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: matter-hub
+                port:
+                  number: 8482

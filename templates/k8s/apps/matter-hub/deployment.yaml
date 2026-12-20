@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matter-hub
+  namespace: matter-hub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: matter-hub
+  # PVC RWO: due pod non possono montarla insieme durante un rollout.
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: matter-hub
+    spec:
+      automountServiceAccountToken: false
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: matter-hub
+          image: ghcr.io/riddix/home-assistant-matter-hub:@IMAGE_MATTER_HUB@
+          env:
+            - name: HAMH_HOME_ASSISTANT_URL
+              value: http://10.0.40.2:8123/
+            - name: HAMH_LOG_LEVEL
+              value: info
+            - name: HAMH_HTTP_PORT
+              value: "8482"
+            - name: HAMH_MDNS_NETWORK_INTERFACE
+              value: enp1s0
+            - name: HAMH_HTTP_ALLOWED_HOSTS
+              value: matter-hub.lab.paroparo.it
+          envFrom:
+            - secretRef:
+                name: matter-hub-secrets
+          ports:
+            - name: http
+              containerPort: 8482
+              protocol: TCP
+            - name: matter
+              containerPort: 5540
+              protocol: UDP
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: matter-hub-data
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault

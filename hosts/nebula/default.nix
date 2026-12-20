@@ -8,7 +8,6 @@
     # Backup R2 in pausa dal 2026-07-19; modulo ./backup.nix non importato.
     ./impermanence.nix
     ./k3s.nix
-    ./gladys.nix
     ./technitium.nix
     ./beszel-agent.nix
     ./samba.nix

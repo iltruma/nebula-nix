@@ -18,6 +18,7 @@ let
     "@IMAGE_HOME_ASSISTANT@" = catalog.k8s.images.homeAssistant;
     "@IMAGE_JELLYFIN@" = catalog.k8s.images.jellyfin;
     "@IMAGE_MOSQUITTO@" = catalog.k8s.images.mosquitto;
+    "@IMAGE_MATTER_HUB@" = catalog.k8s.images.matterHub;
     "@IMAGE_BUSYBOX@" = catalog.k8s.images.busybox;
     "@IMAGE_QBITTORRENT@" = catalog.k8s.images.qbittorrent;
     "@CHART_TRAEFIK@" = catalog.k8s.charts.traefik;
@@ -34,6 +35,7 @@ let
     "templates/k8s/apps/home-assistant/deployment.yaml" = "k8s/apps/home-assistant/deployment.yaml";
     "templates/k8s/apps/jellyfin/deployment.yaml" = "k8s/apps/jellyfin/deployment.yaml";
     "templates/k8s/apps/mosquitto/deployment.yaml" = "k8s/apps/mosquitto/deployment.yaml";
+    "templates/k8s/apps/matter-hub/deployment.yaml" = "k8s/apps/matter-hub/deployment.yaml";
     "templates/k8s/apps/qbittorrent/deployment.yaml" = "k8s/apps/qbittorrent/deployment.yaml";
     "templates/k8s/infra/traefik/install/helmrelease.yaml" = "k8s/infra/traefik/install/helmrelease.yaml";
     "templates/k8s/infra/cert-manager/install/helmrelease.yaml" = "k8s/infra/cert-manager/install/helmrelease.yaml";
@@ -112,11 +114,11 @@ let
       k8s.images.homeAssistant = ${catalog.k8s.images.homeAssistant}
       k8s.images.jellyfin     = ${catalog.k8s.images.jellyfin}
       k8s.images.mosquitto    = ${catalog.k8s.images.mosquitto}
+      k8s.images.matterHub    = ${catalog.k8s.images.matterHub}
       k8s.images.busybox      = ${catalog.k8s.images.busybox}
       k8s.images.qbittorrent  = ${catalog.k8s.images.qbittorrent}
       k8s.charts.traefik      = ${catalog.k8s.charts.traefik}
       k8s.charts.certManager  = ${catalog.k8s.charts.certManager}
-      host.images.gladys      = ${catalog.host.images.gladys}
       flux2                   = ${catalog.flux2}
   '';
 
