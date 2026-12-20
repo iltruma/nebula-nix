@@ -26,7 +26,7 @@
       6443
       445   # SMB (samba, share /mnt/media)
       6881  # peer BitTorrent (qBittorrent, hostPort)
-      1883  # broker MQTT nativo Gladys (Tasmota, VLAN IoT)
+      1883  # Mosquitto k3s (Tasmota, VLAN IoT)
     ];
     allowedUDPPorts = [
       53

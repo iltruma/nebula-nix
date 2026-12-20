@@ -7,5 +7,6 @@ resources:
   - infra-proxy
   - technitium
   - jellyfin
+  - mosquitto
   - qbittorrent
   - gladys

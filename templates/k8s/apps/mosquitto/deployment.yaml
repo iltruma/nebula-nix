@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mosquitto
+  namespace: mqtt
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mosquitto
+  # PVC RWO: due pod non possono montarla insieme durante un rollout.
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: mosquitto
+    spec:
+      automountServiceAccountToken: false
+      initContainers:
+        # Il secret è 0400 root; il broker gira come mosquitto e non può
+        # leggerlo. Copiamo l'hash sul PVC, che l'entrypoint poi chowna.
+        - name: seed-auth
+          image: busybox:@IMAGE_BUSYBOX@
+          command:
+            - sh
+            - -c
+            - cp /auth/passwd /mosquitto/data/passwd && chmod 0600 /mosquitto/data/passwd
+          volumeMounts:
+            - name: auth
+              mountPath: /auth
+              readOnly: true
+            - name: data
+              mountPath: /mosquitto/data
+      containers:
+        - name: mosquitto
+          image: eclipse-mosquitto:@IMAGE_MOSQUITTO@
+          # Config e password fuori da /mosquitto: l'entrypoint fa
+          # "chown -R /mosquitto" e i mount read-only generano errori.
+          args:
+            - /usr/sbin/mosquitto
+            - -c
+            - /config/mosquitto.conf
+          ports:
+            - name: mqtt
+              containerPort: 1883
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: mqtt
+            initialDelaySeconds: 2
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            tcpSocket:
+              port: mqtt
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            # L'entrypoint ufficiale gira come root, sistema /mosquitto/data
+            # e passa a mosquitto. Niente privileged; i cap restano per il
+            # solo drop di privilegi dell'entrypoint.
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: data
+              mountPath: /mosquitto/data
+      volumes:
+        - name: config
+          configMap:
+            name: mosquitto-config
+        - name: auth
+          secret:
+            secretName: mosquitto-auth
+            defaultMode: 0400
+            items:
+              - key: passwd
+                path: passwd
+        - name: data
+          persistentVolumeClaim:
+            claimName: mosquitto-data
